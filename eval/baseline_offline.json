@@ -1,0 +1,92 @@
+{
+  "overall": {
+    "advanced": {
+      "score": 0.43192375,
+      "hit@5": 0.9125,
+      "mrr": 0.8645833333333334,
+      "faithfulness": 0.8950437499999999,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "agentic": {
+      "score": 0.44401,
+      "hit@5": 0.9375,
+      "mrr": 0.9041666666666666,
+      "faithfulness": 0.89573375,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "auto": {
+      "score": 0.3841275,
+      "hit@5": 0.8375,
+      "mrr": 0.6875,
+      "faithfulness": 0.89748875,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "corrective": {
+      "score": 0.37104499999999996,
+      "hit@5": 0.825,
+      "mrr": 0.6989583333333333,
+      "faithfulness": 0.9093899999999999,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "graph_rag": {
+      "score": 0.3624625,
+      "hit@5": 0.875,
+      "mrr": 0.5929166666666666,
+      "faithfulness": 0.8835324999999999,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "hybrid": {
+      "score": 0.3982925,
+      "hit@5": 0.95,
+      "mrr": 0.840625,
+      "faithfulness": 0.88835,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "modular": {
+      "score": 0.43157500000000004,
+      "hit@5": 0.9375,
+      "mrr": 0.8879166666666667,
+      "faithfulness": 0.89512,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "naive": {
+      "score": 0.396155,
+      "hit@5": 0.9125,
+      "mrr": 0.6339583333333334,
+      "faithfulness": 0.8884725,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "self_rag": {
+      "score": 0.38125,
+      "hit@5": 0.925,
+      "mrr": 0.8520833333333334,
+      "faithfulness": 0.9074462499999999,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "vectorless": {
+      "score": 0.2378475,
+      "hit@5": 0.4,
+      "mrr": 0.1375,
+      "faithfulness": 0.8999075,
+      "cost_usd_per_q": 0.0,
+      "errors": 0
+    },
+    "oracle": {
+      "score": 0.45453875000000005,
+      "hit@5": 0.925,
+      "mrr": 0.8677083333333334,
+      "faithfulness": 0.8968112500000001,
+      "cost_usd_per_q": 0.0,
+      "errors": 0.0
+    }
+  }
+}

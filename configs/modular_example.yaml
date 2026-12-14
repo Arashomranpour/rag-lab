@@ -1,0 +1,15 @@
+# Modular strategy: modules run in order over a shared state (question, queries, hits, answer).
+# Modules: rewrite, hyde, multi_query, retrieve, rerank, grade, generate
+name: modular
+pipeline:
+  - module: multi_query
+    n: 3
+  - module: retrieve
+    index: hybrid       # vector | bm25 | hybrid | graph | tree
+    k: 8
+  - module: retrieve
+    index: graph
+    k: 4
+  - module: rerank
+    top_n: 5
+  - module: generate

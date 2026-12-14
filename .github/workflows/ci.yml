@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      real_eval:
+        description: "Also run the real-LLM eval (needs the GROQ_API_KEY secret)"
+        type: boolean
+        default: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --extra faiss --extra chroma
+      - run: uv run ruff check .
+      - run: uv run pytest
+      - name: Offline eval (fake LLM, every strategy, all 80 questions)
+        run: uv run python -m eval.run_eval --llm fake --reingest
+      - name: Regression gate
+        run: uv run python -m eval.gate --summary results/offline/summary.json --baseline eval/baseline_offline.json --threshold 0.05
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-eval
+          path: results/offline/
+
+  real-eval:
+    if: github.event_name == 'workflow_dispatch' && inputs.real_eval
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --extra faiss --extra embed
+      - run: uv run python -m eval.run_eval --llm groq --out results/ci-real
+      - name: Gate against the committed real baseline
+        run: |
+          if [ -f eval/baseline_real.json ]; then
+            uv run python -m eval.gate --summary results/ci-real/summary.json --baseline eval/baseline_real.json --threshold 0.05
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-eval
+          path: results/ci-real/

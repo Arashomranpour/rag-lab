@@ -1,0 +1,31 @@
+ticket_id,opened,customer,product,priority,category,status,summary,resolution
+HEL-1001,2026-03-02,Arcadia Freight,Ingest Gateway,P1,outage,closed,Ingest Gateway returned HTTP 500 for all events,Rolled back a faulty Kafka client upgrade
+HEL-1002,2026-03-03,Bluefin Retail,Helio Dashboards,P3,how-to,closed,Customer asked how to export shipments to CSV,Pointed to the Export button in Helio Dashboards
+HEL-1003,2026-03-05,Coastline Logistics,Connector Hub,P2,integration,closed,SAP connector sync failing with authentication error,SAP password had expired; customer updated credentials
+HEL-1004,2026-03-09,Dunmore Foods,Forecast Engine,P2,data-quality,closed,Delay forecasts stuck at zero risk,Missing events after connector failure; backfilled data
+HEL-1005,2026-03-11,Everline Pharma,Helio Vault,P1,security,closed,API keys could not be created,HSM certificate renewed
+HEL-1006,2026-03-14,Arcadia Freight,Helio Dashboards,P2,sso,closed,Okta single sign-on loop on login,Fixed redirect URL in SSO settings
+HEL-1007,2026-03-18,Bluefin Retail,Ingest Gateway,P3,rate-limit,closed,Frequent HTTP 429 responses,Explained 5000 events per second limit and batching
+HEL-1008,2026-03-21,Coastline Logistics,Helio Mobile,P3,bug,closed,Mobile app crashed when opening map view,Fixed in mobile release 4.2.1
+HEL-1009,2026-03-25,Dunmore Foods,Helio Data Lake,P2,data-quality,closed,Duplicate shipment events in SQL queries,Deduplication job re-run
+HEL-1010,2026-03-29,Everline Pharma,Helio Dashboards,P3,how-to,closed,How to add new users,Pointed to Settings Users page
+HEL-1011,2026-04-01,Arcadia Freight,Connector Hub,P2,integration,closed,Shopify connector missing orders,Shopify API version upgraded in connector
+HEL-1012,2026-04-03,Bluefin Retail,Forecast Engine,P3,data-quality,closed,Forecast accuracy worse after holiday,Model retrained with holiday features
+HEL-1013,2026-04-06,Coastline Logistics,Ingest Gateway,P1,outage,closed,Events delayed by 40 minutes,Scaled Kafka partitions
+HEL-1014,2026-04-08,Dunmore Foods,Helio Dashboards,P2,performance,closed,Dashboards slow to load for large accounts,Added query caching
+HEL-1015,2026-04-12,Everline Pharma,Connector Hub,P3,integration,closed,Request for a new Manhattan WMS connector,Added to connector request board
+HEL-1016,2026-04-15,Arcadia Freight,Helio Mobile,P2,bug,closed,Offline mode lost data after 48 hours,Fixed sync queue in mobile release 4.3.0
+HEL-1017,2026-04-19,Bluefin Retail,Helio Dashboards,P2,sso,closed,Entra ID single sign-on rejected new users,Group claim mapping corrected
+HEL-1018,2026-04-22,Coastline Logistics,Helio Data Lake,P3,how-to,closed,How long is data retained,Explained 90 days on Standard plan
+HEL-1019,2026-04-26,Dunmore Foods,Ingest Gateway,P3,rate-limit,closed,429 errors during peak season,Upgraded to Enterprise plan limit
+HEL-1020,2026-04-30,Everline Pharma,Helio Dashboards,P1,outage,closed,Dashboards unavailable for all users,Expired TLS certificate replaced
+HEL-1021,2026-05-03,Arcadia Freight,Forecast Engine,P2,data-quality,open,Forecasts missing for new depot,Investigating
+HEL-1022,2026-05-06,Bluefin Retail,Connector Hub,P2,integration,open,Oracle TMS connector times out,Investigating
+HEL-1023,2026-05-09,Coastline Logistics,Helio Dashboards,P3,how-to,closed,How to set up single sign-on,Sent SSO setup guide
+HEL-1024,2026-05-12,Dunmore Foods,Helio Vault,P2,security,closed,Key rotation reminder emails not received,Notification address updated
+HEL-1025,2026-05-15,Everline Pharma,Ingest Gateway,P2,performance,open,Higher latency from EU region,Investigating
+HEL-1026,2026-05-18,Arcadia Freight,Helio Dashboards,P3,bug,open,Chart legend overlaps on small screens,Fix scheduled
+HEL-1027,2026-05-21,Bluefin Retail,Helio Mobile,P3,how-to,closed,Does the app work offline,Explained 72 hour offline mode
+HEL-1028,2026-05-24,Coastline Logistics,Forecast Engine,P1,outage,closed,No forecasts produced after Sunday retrain,Retrain job failed; reran manually
+HEL-1029,2026-05-27,Dunmore Foods,Connector Hub,P3,integration,open,SAP connector field mapping question,Waiting on customer
+HEL-1030,2026-05-30,Everline Pharma,Helio Data Lake,P2,data-quality,open,Missing events for 29 May,Investigating

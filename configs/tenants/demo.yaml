@@ -1,0 +1,7 @@
+# Public read-only demo tenant served by the Azure deployment (the Helio Systems eval corpus).
+tenant: demo
+embedder: fastembed
+router_mode: matrix
+matrix_path: results/matrix.csv
+retrieval:
+  rerank: cross_encoder

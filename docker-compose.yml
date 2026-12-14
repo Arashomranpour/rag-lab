@@ -1,0 +1,32 @@
+# Local stack: API + dashboard + ChromaDB server. FAISS runs in-process.
+#   cp .env.example .env   # add your GROQ_API_KEY
+#   docker compose up --build
+services:
+  chroma:
+    image: chromadb/chroma:1.0.15
+    volumes: [chroma:/data]
+    ports: ["8001:8000"]
+
+  api:
+    build: .
+    command: api
+    env_file: .env
+    environment:
+      RAGLAB_STORE: ${RAGLAB_STORE:-chroma}   # chroma | faiss
+      CHROMA_HOST: chroma
+      RAGLAB_DATA_DIR: /data
+    volumes: [data:/data]
+    ports: ["8000:8000"]
+    depends_on: [chroma]
+
+  dashboard:
+    build: .
+    command: dashboard
+    environment:
+      RAGLAB_API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on: [api]
+
+volumes:
+  chroma:
+  data:
