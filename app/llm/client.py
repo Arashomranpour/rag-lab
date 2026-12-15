@@ -81,7 +81,8 @@ class OpenAICompatibleClient:
             key = api_key or os.environ.get("GROQ_API_KEY")
             if not key:
                 raise ValueError("No Groq key. Set GROQ_API_KEY in .env or send X-LLM-Key (bring your own key).")
-            self._client = OpenAI(api_key=key, base_url="https://api.groq.com/openai/v1")
+            # max_retries: the SDK waits out 429s using Groq's retry-after header.
+            self._client = OpenAI(api_key=key, base_url="https://api.groq.com/openai/v1", max_retries=6)
         elif provider == "azure_openai":
             self._client = AzureOpenAI(
                 api_key=api_key or os.environ.get("AZURE_OPENAI_API_KEY"),
@@ -96,6 +97,9 @@ class OpenAICompatibleClient:
         kwargs: dict[str, Any] = {}
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
+        if "gpt-oss" in model:
+            # Reasoning models spend max_tokens on hidden reasoning too; keep it short so the answer fits.
+            kwargs["reasoning_effort"] = "low"
         resp = self._client.chat.completions.create(
             model=model,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],

@@ -13,8 +13,8 @@ chunking:
   overlap: 120
 llm:
   provider: groq        # groq | openai | azure_openai | bedrock | fake
-  model: llama-3.3-70b-versatile
-  small_model: llama-3.1-8b-instant
+  model: openai/gpt-oss-120b
+  small_model: openai/gpt-oss-20b
 retrieval:
   k: 5
   rerank: cross_encoder # cross_encoder | lexical | none
