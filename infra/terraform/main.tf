@@ -68,17 +68,33 @@ resource "azurerm_storage_share" "data" {
   quota              = 5
 }
 
-resource "azurerm_container_app_environment" "env" {
-  name                       = "cae-${local.name}"
-  location                   = azurerm_resource_group.rg.location
-  resource_group_name        = azurerm_resource_group.rg.name
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.logs.id
-  tags                       = local.tags
+# Created through azapi because Azure now defaults new environments to "Express" mode, which refuses Azure Files
+# mounts, and azurerm cannot set the mode. WorkloadProfiles + the Consumption profile still scales to zero.
+resource "azapi_resource" "env" {
+  type      = "Microsoft.App/managedEnvironments@2026-07-01"
+  name      = "cae-${local.name}-wp"
+  parent_id = azurerm_resource_group.rg.id
+  location  = azurerm_resource_group.rg.location
+  tags      = local.tags
+  body = {
+    properties = {
+      environmentMode  = "WorkloadProfiles"
+      workloadProfiles = [{ name = "Consumption", workloadProfileType = "Consumption" }]
+      appLogsConfiguration = {
+        destination = "log-analytics"
+        logAnalyticsConfiguration = {
+          customerId = azurerm_log_analytics_workspace.logs.workspace_id
+          sharedKey  = azurerm_log_analytics_workspace.logs.primary_shared_key
+        }
+      }
+    }
+  }
+  schema_validation_enabled = false
 }
 
 resource "azurerm_container_app_environment_storage" "data" {
   name                         = "raglab-data"
-  container_app_environment_id = azurerm_container_app_environment.env.id
+  container_app_environment_id = azapi_resource.env.id
   account_name                 = azurerm_storage_account.data.name
   share_name                   = azurerm_storage_share.data.name
   access_key                   = azurerm_storage_account.data.primary_access_key
@@ -89,8 +105,9 @@ resource "azurerm_container_app_environment_storage" "data" {
 resource "azurerm_container_app" "api" {
   count                        = var.deploy_apps ? 1 : 0
   name                         = "ca-${var.prefix}-api"
-  container_app_environment_id = azurerm_container_app_environment.env.id
+  container_app_environment_id = azapi_resource.env.id
   resource_group_name          = azurerm_resource_group.rg.name
+  workload_profile_name        = "Consumption"
   revision_mode                = "Single"
   tags                         = local.tags
 
@@ -178,8 +195,9 @@ resource "azurerm_container_app" "api" {
 resource "azurerm_container_app" "dashboard" {
   count                        = var.deploy_apps ? 1 : 0
   name                         = "ca-${var.prefix}-dashboard"
-  container_app_environment_id = azurerm_container_app_environment.env.id
+  container_app_environment_id = azapi_resource.env.id
   resource_group_name          = azurerm_resource_group.rg.name
+  workload_profile_name        = "Consumption"
   revision_mode                = "Single"
   tags                         = local.tags
 

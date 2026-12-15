@@ -5,6 +5,12 @@
 One pipeline where every RAG strategy is a swappable module. All nine strategies run on the same golden dataset, each
 question type gets a winner, and a router sends each new question to the strategy that won its type.
 
+**Live demo (Azure Container Apps, Italy North):**
+[dashboard](https://ca-raglab-dashboard.graywave-f9cdd9cc.italynorth.azurecontainerapps.io) ·
+[API](https://ca-raglab-api.graywave-f9cdd9cc.italynorth.azurecontainerapps.io/docs).
+Bring your own Groq key (sidebar, or the `X-LLM-Key` header): it is used for that request only and never stored.
+No key? Switch on the offline model. The apps scale to zero, so the first request after a quiet spell takes ~30 s.
+
 ```mermaid
 flowchart TD
     subgraph Ingest
@@ -168,8 +174,18 @@ curl -X POST $API/v1/query -H "X-LLM-Key: $GROQ_API_KEY" -H "Content-Type: appli
 az login
 $env:TF_VAR_api_keys = "<admin-key>:demo"     # optional: lets you ingest into the demo tenant
 python -m scripts.seed_demo                    # bake demo indexes into ./seed (uses your .env key once)
+# or: python -m scripts.seed_demo --llm fake    # no key: rule-based entities and summaries, real embeddings
 ./scripts/deploy_azure.ps1 -SubscriptionId <subscription-id>
 ```
+
+Notes from the real deployment (Azure for Students):
+- The subscription's policy allows only a few regions, and one Container Apps environment per region, so the default
+  is `italynorth`. Pass `-Location` to change it.
+- Azure now creates new Container Apps environments in "Express" mode, which refuses Azure Files mounts. The
+  environment is therefore created through the `azapi` provider with `environmentMode = "WorkloadProfiles"` and the
+  Consumption profile (still scale-to-zero).
+- The live demo tenant was seeded with `--llm fake`: its entity graph and section summaries come from the rule-based
+  extractor, not an LLM. Embeddings are real (bge-small). Answers use the visitor's own key.
 
 The vector store is chosen by config (`store: faiss | chroma | azure_search | s3vectors | memory`); no strategy code
 changes. An S3 Vectors adapter is included for AWS users; the deployment here uses Azure.
